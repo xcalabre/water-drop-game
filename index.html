@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water Drop — Campus Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Water Drop</h1>
+    <div class="brand-note">Inspired by charity: water</div>
+  </header>
+
+  <main class="game-shell">
+    <section class="hud">
+      <div class="hud-group">
+        <span class="label">Score</span>
+        <span id="score" class="value">0</span>
+      </div>
+      <div class="hud-group">
+        <span class="label">Streak</span>
+        <span id="streak" class="value">0</span>
+      </div>
+      <div class="hud-group">
+        <span class="label">Misses</span>
+        <span id="misses" class="value">0</span>
+      </div>
+      <div class="hud-group">
+        <span class="label">Time</span>
+        <span id="timer" class="value">60</span>
+      </div>
+    </section>
+
+    <canvas id="game" width="420" height="720" aria-label="Water Drop game canvas"></canvas>
+
+    <section id="toasts" aria-live="assertive" aria-atomic="true"></section>
+
+    <div id="startModal" class="modal show">
+      <div class="modal-card">
+        <h2>Campus Challenge</h2>
+        <p>Collect clean water drops. Avoid pollutants. Finish quick missions to reveal field notes.</p>
+        <button id="startBtn" class="btn primary">Start</button>
+        <button id="howBtn" class="btn subtle">How to play</button>
+      </div>
+    </div>
+
+    <div id="howModal" class="modal">
+      <div class="modal-card">
+        <h3>How to play</h3>
+        <ul class="how">
+          <li>Tap / click clean drops to collect them (+1).</li>
+          <li>Do <strong>not</strong> tap pollutant drops (–2 and lose streak).</li>
+          <li>If a pollutant hits the ground, it contaminates briefly (–1).</li>
+          <li>Complete the mission shown at the top to unlock a field note.</li>
+        </ul>
+        <button class="btn" data-close="#howModal">Got it</button>
+      </div>
+    </div>
+
+    <div id="challengeBanner" class="challenge-banner"></div>
+
+    <div id="betweenModal" class="modal">
+      <div class="modal-card">
+        <h3>Field note unlocked</h3>
+        <p id="fieldNote"></p>
+        <button id="nextChallengeBtn" class="btn primary">Next challenge</button>
+        <button id="shareBtn" class="btn subtle">Share score</button>
+      </div>
+    </div>
+
+    <div id="gameOverModal" class="modal">
+      <div class="modal-card">
+        <h3>Round complete</h3>
+        <p id="finalStats"></p>
+        <button id="restartBtn" class="btn primary">Play again</button>
+        <button id="shareBtn2" class="btn subtle">Share score</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="legal">
+    <small>Not affiliated with charity: water. For educational purposes.</small>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
