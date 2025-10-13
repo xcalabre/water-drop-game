@@ -143,3 +143,19 @@ canvas#game{
 @keyframes fadeup{from{opacity:0; transform: translateY(-6px)} to{opacity:1; transform: translateY(0)}}
 
 .legal{ text-align:center; padding: 20px 0; color: var(--ink-500); }
+
+/* Ensure main content is above background video */
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.topbar, .game-shell, .legal, .modal, .challenge-banner, #toasts {
+  position: relative;
+  z-index: 1;
+}
